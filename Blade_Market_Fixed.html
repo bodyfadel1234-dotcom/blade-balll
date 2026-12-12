@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browse Blade Ball sword listings and contact the seller.">
+<title>Blade Market — Blade Ball Sword Marketplace</title>
+<style>
+:root{--ink:#182033;--muted:#68738a;--line:#e7eaf1;--bg:#f6f7fb;--card:#fff;--purple:#7155df;--purple2:#8b75f0;--green:#16865b;--red:#c94d5b;--shadow:0 12px 35px rgba(29,38,67,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#7658e7,#b09cff);display:grid;place-items:center;color:#fff;font-size:21px}
+.navright{display:flex;align-items:center;gap:10px}.navlink{border:0;background:transparent;color:var(--muted);font-weight:700;padding:10px 12px}.adminbtn,.primary{border:0;border-radius:12px;background:var(--purple);color:white;padding:11px 16px;font-weight:800;box-shadow:0 5px 14px #7155df30}.adminbtn:hover,.primary:hover{background:#5d43c9}
+.hero{margin:28px auto 24px;border-radius:25px;padding:44px 42px;background:linear-gradient(115deg,#211b3c,#49388b 65%,#8875dc);color:white;position:relative;overflow:hidden}
+.hero:after{content:"⚔";position:absolute;right:7%;top:0;font-size:190px;opacity:.09;transform:rotate(-18deg)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d5ccff;font-weight:900}.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.04;margin:12px 0;max-width:650px;letter-spacing:-.04em}.hero p{color:#e3defb;max-width:590px;line-height:1.65;margin:0 0 23px}.heroactions{display:flex;gap:11px;flex-wrap:wrap}.hero .primary{background:white;color:#392b71;box-shadow:none}.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff55;border-radius:12px;padding:11px 16px;font-weight:800}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;color:#e3defb;font-size:13px}.stats strong{color:white;font-size:18px;display:block}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:32px 0 17px}.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.03em}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.search span{position:absolute;left:14px;top:12px;color:#8992a5}.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sword{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.art{height:178px;background:linear-gradient(135deg,#eeeaff,#e3e8ff);display:grid;place-items:center;position:relative;overflow:hidden}.art img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:68px;filter:drop-shadow(0 12px 12px #6650a855)}.status{position:absolute;top:13px;left:13px;background:#e5f7ee;color:#13734e;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:900}.status.sold{background:#fcebed;color:#b53e4d}.swordbody{padding:17px;display:flex;flex-direction:column;gap:10px;flex:1}.swordtop{display:flex;justify-content:space-between;gap:8px;align-items:start}.sword h3{margin:0;font-size:18px}.tag{font-size:11px;font-weight:800;color:#7155df;background:#f0edff;padding:5px 8px;border-radius:7px;white-space:nowrap}.desc{font-size:13px;line-height:1.5;color:var(--muted);min-height:38px;margin:0}.prices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:3px}.price{border:1px solid var(--line);border-radius:11px;padding:10px}.price small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.price strong{display:block;font-size:17px;margin-top:3px}.cardactions{display:flex;gap:8px;margin-top:auto;padding-top:4px}.contact{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:10px 7px;font-size:12px;font-weight:900}.wa{background:#e9f8f0;color:#14754d}.dc{background:#eef0ff;color:#4d55b8}.empty{grid-column:1/-1;text-align:center;padding:55px 20px;background:#fff;border:1px dashed #d9ddeb;border-radius:18px;color:var(--muted)}
+.info{margin:34px 0;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.infoitem{display:flex;gap:12px}.infoicon{width:38px;height:38px;flex:none;border-radius:12px;background:#f0edff;color:var(--purple);display:grid;place-items:center;font-size:18px}.info h3{margin:0 0 5px;font-size:14px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+footer{padding:25px 0 36px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:35px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modalback{position:fixed;inset:0;background:#15182b88;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{background:white;border-radius:20px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 25px 80px #11152b55}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:21px}.x{border:0;background:#f1f2f7;border-radius:9px;width:34px;height:34px;font-size:20px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:800;color:#4b556b}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;background:white}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formbuttons{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}.outline{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;font-weight:800}.danger{background:#fff0f1;color:var(--red);border:0;border-radius:10px;padding:10px 14px;font-weight:800}.adminnote{background:#fff8e8;border:1px solid #f4e3b7;color:#75591c;border-radius:11px;padding:12px;font-size:12px;line-height:1.5;margin-bottom:15px}.listingrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listingrow:last-child{border:0}.listingrow small{display:block;color:var(--muted);margin-top:3px}.rowbuttons{display:flex;gap:6px}.rowbuttons button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20243a;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:40;font-size:13px}.toast.show{display:block}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:1fr}.hero{padding:34px 25px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.nav{height:64px}.navlink{display:none}.hero{margin-top:18px}.hero h1{font-size:36px}.formgrid{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.art{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo">⚔</div><span>BLADE <span style="color:#7155df">MARKET</span></span></div>
+  <div class="navright"><button class="navlink" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Browse swords</button><button class="adminbtn" onclick="openAdmin()">Admin dashboard ↗</button></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Blade Ball • Sword marketplace</div>
+    <h1>Your next legendary sword starts here.</h1>
+    <p>Browse the current sword listings, compare EGP and Robux prices, then contact the seller directly to ask about availability.</p>
+    <div class="heroactions"><button class="primary" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Explore listings ↓</button><button class="secondary" onclick="showContactHelp()">How to buy</button></div>
+    <div class="stats"><div><strong id="statCount">0</strong>Listed swords</div><div><strong>2</strong>Contact options</div><div><strong>EGP + R$</strong>Price display</div></div>
+  </section>
+  <section id="listings">
+    <div class="sectionhead"><div><h2>Available swords</h2><p>Find a listing and message the seller to discuss the trade.</p></div></div>
+    <div class="controls">
+      <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search sword name..." oninput="renderListings()"></div>
+      <select id="filter" onchange="renderListings()"><option value="all">All listings</option><option value="available">Available</option><option value="sold">Sold</option></select>
+      <select id="sort" onchange="renderListings()"><option value="new">Newest first</option><option value="low">Lowest EGP</option><option value="high">Highest EGP</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="info">
+    <div class="infoitem"><div class="infoicon">✦</div><div><h3>Clear listings</h3><p>Each sword can show its name, details, availability and both price options.</p></div></div>
+    <div class="infoitem"><div class="infoicon">☏</div><div><h3>Talk before buying</h3><p>Contact the seller on WhatsApp or Discord to confirm the details.</p></div></div>
+    <div class="infoitem"><div class="infoicon">⌘</div><div><h3>Seller-managed</h3><p>Use the admin dashboard on this device to manage your demo listings.</p></div></div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Blade Market. Fan-made marketplace concept.</span><span>Not affiliated with Roblox or the Blade Ball developers.</span></div></footer>
+
+<div class="modalback" id="adminModal" onclick="backdropClose(event,'adminModal')"><div class="modal">
+  <div class="modalhead"><h2>Admin dashboard</h2><button class="x" onclick="closeModal('adminModal')">×</button></div>
+  <div class="adminnote"><b>Prototype note:</b> Admin changes are saved only in this browser. This is not a secure login and does not publish changes to other visitors. Do not use this as a real public admin system.</div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px"><button class="primary" onclick="openEditor()">＋ Add a sword</button><button class="outline" onclick="openSettings()">Contact settings</button><button class="outline" onclick="exportData()">Export listings</button></div>
+  <div id="adminRows"></div>
+</div></div>
+
+<div class="modalback" id="editorModal" onclick="backdropClose(event,'editorModal')"><div class="modal">
+  <div class="modalhead"><h2 id="editorTitle">Add a sword</h2><button class="x" onclick="closeModal('editorModal')">×</button></div>
+  <form id="swordForm" onsubmit="saveSword(event)">
+    <input type="hidden" id="editId">
+    <div class="field"><label for="sName">Sword name *</label><input id="sName" required maxlength="60" placeholder="e.g. Duality"></div>
+    <div class="field"><label for="sDesc">Description</label><textarea id="sDesc" maxlength="240" placeholder="Short details about this sword..."></textarea></div>
+    <div class="field"><label for="sImage">Image URL (optional)</label><input id="sImage" type="url" placeholder="https://example.com/sword-image.jpg"></div>
+    <div class="formgrid"><div class="field"><label for="sEgp">Price in EGP</label><input id="sEgp" type="number" min="0" step="1" placeholder="e.g. 500"></div><div class="field"><label for="sRobux">Price in Robux</label><input id="sRobux" type="number" min="0" step="1" placeholder="e.g. 1200"></div></div>
+    <div class="field"><label for="sStatus">Availability</label><select id="sStatus"><option value="available">Available</option><option value="sold">Sold</option></select></div>
+    <div class="formbuttons"><button type="button" class="outline" onclick="closeModal('editorModal')">Cancel</button><button class="primary" type="submit">Save listing</button></div>
+  </form>
+</div></div>
+
+<div class="modalback" id="settingsModal" onclick="backdropClose(event,'settingsModal')"><div class="modal">
+  <div class="modalhead"><h2>Contact settings</h2><button class="x" onclick="closeModal('settingsModal')">×</button></div>
+  <div class="adminnote">Add your own contact details. WhatsApp should include the country code (for Egypt, start with 20). Discord can be a username or invite URL.</div>
+  <div class="field"><label for="whatsapp">WhatsApp number (digits only, with country code)</label><input id="whatsapp" placeholder="201XXXXXXXXX"></div>
+  <div class="field"><label for="discord">Discord username or invite URL</label><input id="discord" placeholder="yourusername or https://discord.gg/..."></div>
+  <div class="formbuttons"><button class="outline" onclick="closeModal('settingsModal')">Cancel</button><button class="primary" onclick="saveSettings()">Save contacts</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='bladeMarketListings_v1', SETTINGS='bladeMarketSettings_v1';
+const starter=[
+{id:'demo1',name:'Crimson Edge',desc:'A striking red-themed sword. Replace this demo listing with your own item details.',egp:450,robux:1200,status:'available',image:'',created:3},
+{id:'demo2',name:'Celestial Blade',desc:'Elegant celestial-style design with a bright finish.',egp:650,robux:1700,status:'available',image:'',created:2},
+{id:'demo3',name:'Shadow Fang',desc:'Dark themed sword listing. Message to ask about details.',egp:300,robux:850,status:'sold',image:'',created:1}
+];
+let listings=load(KEY,starter), settings=load(SETTINGS,{whatsapp:'',discord:''});
+function load(k,fallback){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(listings)); return true; }
+  catch (err) { console.warn('Browser storage unavailable:', err); return false; }
+}
+function saveSettingsData(){
+  try { localStorage.setItem(SETTINGS, JSON.stringify(settings)); return true; }
+  catch (err) { console.warn('Browser storage unavailable:', err); return false; }
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v,currency){return v===null||v===undefined||v===''?'Ask seller':currency==='EGP'?Number(v).toLocaleString()+' EGP':'R$ '+Number(v).toLocaleString()}
+function contactUrl(type,item){
+ const msg=encodeURIComponent('Hi! I am interested in '+item.name+'. Is it available?');
+ if(type==='wa')return settings.whatsapp?'https://wa.me/'+settings.whatsapp.replace(/\D/g,'')+'?text='+msg:'';
+ if(!settings.discord)return '';
+ return settings.discord.startsWith('http')?settings.discord:'https://discord.com/users/'+encodeURIComponent(settings.discord);
+}
+function contactButton(type,item){
+ const url=contactUrl(type,item), label=type==='wa'?'WhatsApp':'Discord';
+ return url?`<a class="contact ${type}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:`<a class="contact ${type}" href="#" onclick="missingContact(event,'${type}')">${label} — set up</a>`;
+}
+function renderListings(){
+ const q=document.getElementById('search').value.toLowerCase(), f=document.getElementById('filter').value, sort=document.getElementById('sort').value;
+ let data=listings.filter(x=>(x.name+' '+x.desc).toLowerCase().includes(q)&&(f==='all'||x.status===f));
+ if(sort==='low')data.sort((a,b)=>(a.egp??Infinity)-(b.egp??Infinity));else if(sort==='high')data.sort((a,b)=>(b.egp??-1)-(a.egp??-1));else data.sort((a,b)=>b.created-a.created);
+ document.getElementById('statCount').textContent=listings.filter(x=>x.status==='available').length;
+ const grid=document.getElementById('grid');
+ if(!data.length){grid.innerHTML='<div class="empty"><div style="font-size:32px;margin-bottom:8px">⚔</div><b>No swords found</b><p>Try another search or add a listing from the admin dashboard.</p></div>';return}
+ grid.innerHTML=data.map(x=>`<article class="sword"><div class="art">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" onerror="this.remove()">`:`<div class="placeholder">⚔</div>`}<span class="status ${x.status==='sold'?'sold':''}">${x.status==='sold'?'SOLD':'AVAILABLE'}</span></div><div class="swordbody"><div class="swordtop"><h3>${esc(x.name)}</h3><span class="tag">BLADE BALL</span></div><p class="desc">${esc(x.desc||'No description added yet.')}</p><div class="prices"><div class="price"><small>Egyptian pounds</small><strong>${money(x.egp,'EGP')}</strong></div><div class="price"><small>Robux</small><strong>${money(x.robux,'R$')}</strong></div></div><div class="cardactions">${x.status==='available'?contactButton('wa',x)+contactButton('dc',x):'<span class="contact" style="background:#f2f3f7;color:#858da0">Not available</span>'}</div></div></article>`).join('');
+}
+function openAdmin(){renderAdmin();showModal('adminModal')}
+function renderAdmin(){document.getElementById('adminRows').innerHTML=listings.length?listings.map(x=>`<div class="listingrow"><div><b>${esc(x.name)}</b><small>${x.status==='sold'?'Sold':'Available'} · ${money(x.egp,'EGP')} · ${money(x.robux,'R$')}</small></div><div class="rowbuttons"><button onclick="editSword('${x.id}')">Edit</button><button onclick="deleteSword('${x.id}')">Delete</button></div></div>`).join(''):'<p style="color:#68738a">No listings yet. Add your first sword.</p>'}
+function openEditor(){document.getElementById('swordForm').reset();document.getElementById('editId').value='';document.getElementById('editorTitle').textContent='Add a sword';showModal('editorModal')}
+function editSword(id){const x=listings.find(a=>a.id===id);if(!x)return;document.getElementById('editId').value=x.id;document.getElementById('sName').value=x.name;document.getElementById('sDesc').value=x.desc||'';document.getElementById('sImage').value=x.image||'';document.getElementById('sEgp').value=x.egp??'';document.getElementById('sRobux').value=x.robux??'';document.getElementById('sStatus').value=x.status;document.getElementById('editorTitle').textContent='Edit sword';showModal('editorModal')}
+function saveSword(e){
+  e.preventDefault();
+  const id=document.getElementById('editId').value;
+  const name=document.getElementById('sName').value.trim();
+  if(!name){toast('Please enter a sword name.');document.getElementById('sName').focus();return;}
+  const egpText=document.getElementById('sEgp').value;
+  const robuxText=document.getElementById('sRobux').value;
+  const item={
+    id:id||('s'+Date.now()),
+    name,
+    desc:document.getElementById('sDesc').value.trim(),
+    image:document.getElementById('sImage').value.trim(),
+    egp:egpText===''?null:Number(egpText),
+    robux:robuxText===''?null:Number(robuxText),
+    status:document.getElementById('sStatus').value,
+    created:id?(listings.find(x=>x.id===id)?.created||Date.now()):Date.now()
+  };
+  if(id && listings.some(x=>x.id===id)) listings=listings.map(x=>x.id===id?item:x);
+  else if(id) listings.push(item);
+  else listings.push(item);
+  const saved=persist();
+  renderListings();
+  renderAdmin();
+  closeModal('editorModal');
+  if(saved) toast('Listing saved! Your changes are stored in this browser.');
+  else toast('Listing updated for this session, but browser storage is blocked. Export a backup.');
+}
+function deleteSword(id){if(!confirm('Delete this listing from this browser?'))return;listings=listings.filter(x=>x.id!==id);persist();renderListings();renderAdmin();toast('Listing deleted.')}
+function openSettings(){document.getElementById('whatsapp').value=settings.whatsapp||'';document.getElementById('discord').value=settings.discord||'';showModal('settingsModal')}
+function saveSettings(){
+  settings={whatsapp:document.getElementById('whatsapp').value.trim(),discord:document.getElementById('discord').value.trim()};
+  const saved=saveSettingsData();
+  closeModal('settingsModal');renderListings();
+  toast(saved?'Contact settings saved in this browser.':'Contact settings updated for this session, but browser storage is blocked.');
+}
+function exportData(){const blob=new Blob([JSON.stringify({listings,settings},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='blade-market-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function showContactHelp(){alert('Choose a sword, then tap WhatsApp or Discord. Contact the seller to confirm availability and trade details before making any payment.')}
+function missingContact(e,type){e.preventDefault();toast('Open Admin dashboard → Contact settings to add '+(type==='wa'?'WhatsApp':'Discord')+'.')}
+function showModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+document.getElementById('year').textContent=new Date().getFullYear();renderListings();
+</script>
+</body></html>
